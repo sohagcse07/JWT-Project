@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Home</title>
+</head>
+<body>
+  <h2>Welcome</h2>
+  <div id="user-info"></div>
+  <button onclick="logout()">Logout</button>
+
+  <script>
+    async function getUser() {
+      const res = await fetch('http://localhost:8000/user/', {
+        method: 'GET',
+        credentials: 'include'  // 🍪 send cookies
+      });
+
+      if (res.ok) {
+        const user = await res.json();
+        document.getElementById('user-info').innerText = `Logged in as: ${user.name}`;
+      } else {
+        alert('Not authenticated!');
+        window.location.href = 'index.html';
+      }
+    }
+
+    function logout() {
+      fetch('http://localhost:8000/logout/', {
+        method: 'POST',
+        credentials: 'include'  // 🍪 send cookies
+      }).then(() => {
+        alert('Logged out!');
+        window.location.href = 'index.html';
+      });
+    }
+
+    getUser();
+  </script>
+</body>
+</html>
